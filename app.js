@@ -9,7 +9,32 @@ const XLM_IDR = 4000; // indicative demo rate: 1 XLM ≈ Rp 4,000
 const CORRIDORS = {
   MY: { name: "Malaysia", ccy: "MYR", perIdr: 0.00028 },   // 1 IDR ≈ 0.00028 MYR (indicative)
   SG: { name: "Singapore", ccy: "SGD", perIdr: 0.000084 }, // 1 IDR ≈ 0.000084 SGD (indicative)
-  SA: { name: "Saudi Arabia", ccy: "SAR", perIdr: 0.00023 } // 1 IDR ≈ 0.00023 SAR (indicative)
+  SA: { name: "Saudi Arabia", ccy: "SAR", perIdr: 0.00023 }, // 1 IDR ≈ 0.00023 SAR (indicative)
+  AE: { name: "United Arab Emirates", ccy: "AED", perIdr: 0.00022 },
+  QA: { name: "Qatar", ccy: "QAR", perIdr: 0.00022 },
+  KW: { name: "Kuwait", ccy: "KWD", perIdr: 0.0000185 },
+  HK: { name: "Hong Kong", ccy: "HKD", perIdr: 0.00047 },
+  TW: { name: "Taiwan", ccy: "TWD", perIdr: 0.0019 },
+  JP: { name: "Japan", ccy: "JPY", perIdr: 0.0095 },
+  KR: { name: "South Korea", ccy: "KRW", perIdr: 0.088 },
+  CN: { name: "China", ccy: "CNY", perIdr: 0.00043 },
+  TH: { name: "Thailand", ccy: "THB", perIdr: 0.0020 },
+  PH: { name: "Philippines", ccy: "PHP", perIdr: 0.0035 },
+  VN: { name: "Vietnam", ccy: "VND", perIdr: 1.6 },
+  IN: { name: "India", ccy: "INR", perIdr: 0.0054 },
+  PK: { name: "Pakistan", ccy: "PKR", perIdr: 0.017 },
+  BD: { name: "Bangladesh", ccy: "BDT", perIdr: 0.0073 },
+  US: { name: "United States", ccy: "USD", perIdr: 0.000060 },
+  CA: { name: "Canada", ccy: "CAD", perIdr: 0.000084 },
+  GB: { name: "United Kingdom", ccy: "GBP", perIdr: 0.000047 },
+  EU: { name: "Eurozone (Germany, Netherlands, …)", ccy: "EUR", perIdr: 0.000055 },
+  CH: { name: "Switzerland", ccy: "CHF", perIdr: 0.000053 },
+  AU: { name: "Australia", ccy: "AUD", perIdr: 0.000092 },
+  NZ: { name: "New Zealand", ccy: "NZD", perIdr: 0.00010 },
+  TR: { name: "Türkiye", ccy: "TRY", perIdr: 0.0026 },
+  EG: { name: "Egypt", ccy: "EGP", perIdr: 0.0029 },
+  ZA: { name: "South Africa", ccy: "ZAR", perIdr: 0.0011 },
+  BR: { name: "Brazil", ccy: "BRL", perIdr: 0.00032 }
 };
 const TRAD_PCT_FEE = 0.05;      // 5% traditional fee
 const TRAD_FLAT_IDR = 50000;    // + Rp 50,000 flat
