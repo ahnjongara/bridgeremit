@@ -36,7 +36,8 @@
   <h1>🌉 BridgeRemit</h1>
   <p class="sub">
     A tiny bridge for Indonesian migrant-worker remittances. Compare what a traditional
-    remittance service charges to send money home versus a payment on the
+    remittance service charges to send money from <strong>any currency, to any of 57
+    destination currencies worldwide</strong>, versus a payment on the
     <strong>Stellar network</strong> — then run a <strong>real payment on Stellar testnet</strong>,
     right from this page, and verify it on a public explorer.
   </p>
@@ -45,42 +46,18 @@
     <h2>1 · Compare the cost of sending money home</h2>
     <div class="row">
       <div>
-        <label for="amountIdr">Amount to send (IDR)</label>
-        <input id="amountIdr" type="number" min="10000" step="1000" value="1500000" />
+        <label for="amountIdr" id="amountLabel">Amount to send (IDR)</label>
+        <input id="amountIdr" type="number" min="0" step="1000" value="1500000" />
+        <div class="fine" id="idrEquiv"></div>
       </div>
       <div>
-        <label for="corridor">Destination corridor</label>
-        <select id="corridor">
-          <option value="MY">Indonesia → Malaysia (MYR)</option>
-          <option value="SG">Indonesia → Singapore (SGD)</option>
-          <option value="SA">Indonesia → Saudi Arabia (SAR)</option>
-          <option value="AE">Indonesia → United Arab Emirates (AED)</option>
-          <option value="QA">Indonesia → Qatar (QAR)</option>
-          <option value="KW">Indonesia → Kuwait (KWD)</option>
-          <option value="HK">Indonesia → Hong Kong (HKD)</option>
-          <option value="TW">Indonesia → Taiwan (TWD)</option>
-          <option value="JP">Indonesia → Japan (JPY)</option>
-          <option value="KR">Indonesia → South Korea (KRW)</option>
-          <option value="CN">Indonesia → China (CNY)</option>
-          <option value="TH">Indonesia → Thailand (THB)</option>
-          <option value="PH">Indonesia → Philippines (PHP)</option>
-          <option value="VN">Indonesia → Vietnam (VND)</option>
-          <option value="IN">Indonesia → India (INR)</option>
-          <option value="PK">Indonesia → Pakistan (PKR)</option>
-          <option value="BD">Indonesia → Bangladesh (BDT)</option>
-          <option value="US">Indonesia → United States (USD)</option>
-          <option value="CA">Indonesia → Canada (CAD)</option>
-          <option value="GB">Indonesia → United Kingdom (GBP)</option>
-          <option value="EU">Indonesia → Eurozone (EUR)</option>
-          <option value="CH">Indonesia → Switzerland (CHF)</option>
-          <option value="AU">Indonesia → Australia (AUD)</option>
-          <option value="NZ">Indonesia → New Zealand (NZD)</option>
-          <option value="TR">Indonesia → Türkiye (TRY)</option>
-          <option value="EG">Indonesia → Egypt (EGP)</option>
-          <option value="ZA">Indonesia → South Africa (ZAR)</option>
-          <option value="BR">Indonesia → Brazil (BRL)</option>
-        </select>
+        <label for="sendCcy">Send from (currency)</label>
+        <select id="sendCcy"></select>
       </div>
+    </div>
+    <div>
+      <label for="corridor">Destination corridor</label>
+      <select id="corridor"></select>
     </div>
     <table>
       <tr><th></th><th>Traditional remittance*</th><th>Stellar payment</th></tr>
@@ -90,7 +67,8 @@
     </table>
     <p class="fine">
       *Indicative comparison for the demo: traditional = 5% fee + Rp 50,000 flat, mid-market rate with a 1.5% FX margin.
-      Stellar = network fee of 0.00001 XLM, same FX rate with no margin. Demo rates: 1 XLM ≈ Rp 4,000.
+      Stellar = network fee of 0.00001 XLM, same FX rate with no margin. Demo rates: 1 XLM ≈ Rp 4,000;
+      58 send currencies and 57 destination currencies, all at indicative demo rates.
       A production service would add licensed on/off-ramp fees at both ends — the point is the
       <em>settlement layer</em>: one near-zero fee and seconds instead of days. Rates are illustrative, not quotes.
     </p>

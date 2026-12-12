@@ -24,10 +24,12 @@ Stellar was built to replace.
 
 A deliberately tiny demo of the alternative:
 
-1. **Compare** — enter an amount in IDR and pick a corridor (28 destinations worldwide, from
-   Malaysia, Singapore and Saudi Arabia to the US, the Eurozone, Japan and beyond). The page shows, side by side, what a traditional remittance service would charge
-   and deliver versus a Stellar payment: fee, amount the recipient actually gets, and speed.
-   (Rates are clearly-labelled *indicative demo figures*, not quotes.)
+1. **Compare** — enter an amount in any of 58 currencies and pick any of 57 destination
+   currencies worldwide, from Malaysia, Singapore and Saudi Arabia to the US, the Eurozone,
+   Japan, Brazil, Nigeria, Kenya and beyond. The page shows, side by side, what a traditional
+   remittance service would charge and deliver versus a Stellar payment: fee, amount the
+   recipient actually gets, and speed. (Rates are clearly-labelled *indicative demo figures*,
+   not quotes.)
 2. **Execute** — press one button and the page runs a **real payment on Stellar testnet** from the
    browser: it creates two throwaway accounts, funds them with **friendbot**, sends XLM between
    them with the memo `BridgeRemit demo`, and shows the **transaction hash** with a
