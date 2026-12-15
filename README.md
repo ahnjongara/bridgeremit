@@ -114,3 +114,53 @@ explorer link, and refreshes `PROOF.md`.
 | `PROOF.md` | Recorded live testnet transaction proof |
 | `keys.json` | **Throwaway testnet demo keys** (mode 600). Testnet only — these accounts hold no real funds and must never be used on mainnet |
 | `package.json` | Node project file (`@stellar/stellar-sdk` dependency) |
+
+---
+
+## 🆕 Stellar Hacks: Full Orbit — what is new (Dec 2026)
+
+BridgeRemit started as a Rise In hackathon demo (comparison page + one testnet
+payment, above). **New work built during Stellar Hacks: Full Orbit:**
+
+### Agent Remittance API (`agent-api.mjs`)
+
+AI agents are becoming economic actors, but an agent that can move money needs
+guardrails. This API lets an agent remit cross-border over Stellar in three
+calls — and refuses to overspend:
+
+| Endpoint | What it does |
+|---|---|
+| `GET /routes` | Supported corridors + indicative rates |
+| `GET /quote?from=MYR&to=IDR&amount=500` | Cheapest-route quote: traditional cost vs Stellar cost, what the recipient actually gets, speed |
+| `POST /remit` `{from,to,amount,destination?,idempotency_key?}` | Executes a **real Stellar testnet payment** with a structured memo (`BR1\|MYRIDR\|500\|<quote-hash>`), returns a verifiable receipt: tx hash, ledger, fee, explorer link, cost breakdown |
+| `GET /receipt/:hash` | Re-verifies any receipt directly on Horizon |
+
+**Agent safety built in:** per-transaction cap (`AGENT_MAX_XLM_PER_TX`, default
+50 XLM) and daily cap (`AGENT_DAILY_XLM_LIMIT`, default 200 XLM) checked
+*before* signing; idempotency keys so an agent retry never pays twice;
+destination address validation; structured memo binds each payment to its quote.
+
+### How to run (one command)
+
+```bash
+npm install
+node agent-api.mjs demo     # quote -> remit -> verify, writes AGENT-PROOF.md
+node agent-api.mjs serve    # HTTP API on :8787 (PORT env to change)
+```
+
+### Live proof (new work)
+
+- Corridor MYR→IDR, send 500 MYR: recipient gets **1,924,999.95 IDR** via
+  Stellar vs **1,799,875 IDR** traditional (indicative demo rates)
+- Settlement: 50 XLM testnet, memo `BR1|MYRIDR|500|4d610d`, fee 100 stroops
+- **Tx hash:** `aaec8bfe341271a23340fb73634de45a4c461121cead3b17e90dfde647fcf1af`
+- **Explorer:** https://stellar.expert/explorer/testnet/tx/aaec8bfe341271a23340fb73634de45a4c461121cead3b17e90dfde647fcf1af
+- Full record: [`AGENT-PROOF.md`](./AGENT-PROOF.md)
+
+### Honest scope
+
+Old (pre-hackathon): comparison web page, `demo.mjs`, first testnet payment.
+New (Full Orbit): the whole Agent Remittance API — quote engine, guardrails,
+idempotency, structured memos, receipt verification, this proof.
+Still mocked/indicative: FX rates and traditional-cost percentages are demo
+figures, not live quotes; testnet only; no licensed on/off-ramp anchors yet.

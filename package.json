@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "demo": "node demo.mjs",
+    "agent-demo": "node agent-api.mjs demo",
+    "agent-api": "node agent-api.mjs serve"
   },
   "keywords": [],
   "author": "",
